@@ -48,30 +48,30 @@ export default function Sidebar({ onStartExamKiosk, onNavigate }) {
   const links = role === 'student' ? studentLinks : role === 'admin' ? adminLinks : teacherLinks;
 
   return (
-    <aside className="w-64 shrink-0 hidden md:flex flex-col bg-white border-r border-slate-200 sticky top-16 h-[calc(100vh-4rem)] p-4 justify-between overflow-y-auto">
+    <aside className="w-64 shrink-0 hidden md:flex flex-col bg-white border-r border-porcelain-border sticky top-16 h-[calc(100vh-4rem)] p-4 justify-between overflow-y-auto">
       <div className="space-y-6">
         {/* Role Identity Tag */}
-        <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl">
+        <div className="p-3.5 bg-porcelain-bg-from border border-porcelain-border rounded-card">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-porcelain-faint">
               Department Portal
             </span>
-            <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-academic-100 text-academic-700 capitalize">
+            <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-porcelain-track text-porcelain-ink capitalize">
               {role}
             </span>
           </div>
-          <p className="text-xs font-semibold text-slate-800 mt-1 truncate">
+          <p className="text-xs font-bold text-porcelain-ink mt-1.5 truncate">
             {currentUser?.department || "Computer Science & Engg."}
           </p>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-porcelain-muted">
             {currentUser?.regNo ? `Reg: ${currentUser.regNo}` : currentUser?.designation || "Faculty Member"}
           </p>
         </div>
 
         {/* Navigation Menu */}
-        <nav className="space-y-1.5">
-          <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-            Main Navigation
+        <nav className="space-y-1">
+          <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-porcelain-faint mb-2">
+            Navigation
           </p>
           {links.map((link) => {
             const Icon = link.icon;
@@ -80,6 +80,7 @@ export default function Sidebar({ onStartExamKiosk, onNavigate }) {
             return (
               <button
                 key={link.id}
+                type="button"
                 onClick={() => {
                   if (onNavigate) {
                     onNavigate(link.id);
@@ -87,16 +88,16 @@ export default function Sidebar({ onStartExamKiosk, onNavigate }) {
                     setActiveTab(link.id);
                   }
                 }}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 group cursor-pointer ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-control text-xs font-semibold transition-all duration-150 group cursor-pointer min-h-[44px] ${
                   isActive
-                    ? 'bg-academic-600 text-white shadow-md shadow-academic-600/20'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
+                    ? 'bg-porcelain-ink text-white shadow-porcelain-sm'
+                    : 'text-porcelain-muted hover:text-porcelain-ink hover:bg-porcelain-track/50'
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <Icon
-                    className={`w-4 h-4 transition-colors ${
-                      isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-700'
+                    className={`w-4 h-4 stroke-[1.75] transition-colors ${
+                      isActive ? 'text-white' : 'text-porcelain-faint group-hover:text-porcelain-ink'
                     }`}
                   />
                   <span>{link.label}</span>
@@ -104,14 +105,14 @@ export default function Sidebar({ onStartExamKiosk, onNavigate }) {
 
                 {link.badge && (
                   <span
-                    className={`px-2 py-0.5 text-[10px] font-bold rounded-full transition-colors ${
+                    className={`px-2 py-0.5 text-[9px] font-bold rounded-full transition-colors ${
                       link.isLiveBadge
                         ? isActive
-                          ? 'bg-red-500 text-white animate-pulse'
-                          : 'bg-red-100 text-red-700 animate-pulse'
+                          ? 'bg-rose-500 text-white animate-pulse'
+                          : 'bg-rose-100 text-rose-700 animate-pulse'
                         : isActive
                         ? 'bg-white/20 text-white'
-                        : 'bg-slate-200 text-slate-700'
+                        : 'bg-porcelain-track text-porcelain-muted'
                     }`}
                   >
                     {link.badge}
@@ -122,36 +123,37 @@ export default function Sidebar({ onStartExamKiosk, onNavigate }) {
           })}
         </nav>
 
-        {/* Quick Kiosk Launch Button (Direct shortcut for testing examination) */}
+        {/* Quick Kiosk Launch Shortcut */}
         <div className="pt-2">
-          <div className="p-3 rounded-xl bg-gradient-to-br from-slate-900 to-navy-900 text-white shadow-lg space-y-2.5">
+          <div className="p-3.5 rounded-card bg-porcelain-ink text-white shadow-porcelain-sm space-y-2.5">
             <div className="flex items-center gap-2">
-              <Shield className="w-4 h-4 text-emerald-400" />
-              <span className="text-xs font-bold tracking-wide">Exam Kiosk Mode</span>
+              <Shield className="w-4 h-4 text-emerald-400 stroke-[1.75]" />
+              <span className="text-xs font-bold tracking-tight">Anti-Cheat Lockdown</span>
             </div>
             <p className="text-[11px] text-slate-300 leading-snug">
-              Simulate the full-screen, anti-cheat lockdown environment directly.
+              Secure full-screen exam kiosk with strike telemetry simulation.
             </p>
             <button
+              type="button"
               onClick={onStartExamKiosk}
-              className="w-full py-2 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+              className="w-full py-2 px-3 rounded-control bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer min-h-[38px]"
             >
-              <FolderLock className="w-3.5 h-3.5" />
-              Launch Anti-Cheat Kiosk
+              <FolderLock className="w-3.5 h-3.5 stroke-[1.75]" />
+              <span>Launch Exam Kiosk</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* College Identity & Support */}
-      <div className="pt-4 border-t border-slate-200 text-[11px] text-slate-400 space-y-1">
-        <div className="flex items-center justify-between text-slate-500 font-medium">
+      {/* Institutional Credentials */}
+      <div className="pt-4 border-t border-porcelain-divider text-[11px] text-porcelain-faint space-y-1">
+        <div className="flex items-center justify-between text-porcelain-muted font-medium">
           <span>{college.code}</span>
           <span className="flex items-center gap-1">
-            <HelpCircle className="w-3 h-3 text-slate-400" /> Helpdesk
+            <HelpCircle className="w-3 h-3 text-porcelain-faint stroke-[1.75]" /> Helpdesk
           </span>
         </div>
-        <p className="text-[10px] text-slate-400 truncate">
+        <p className="text-[10px] text-porcelain-faint truncate">
           Identity bound to {college.domain}
         </p>
       </div>

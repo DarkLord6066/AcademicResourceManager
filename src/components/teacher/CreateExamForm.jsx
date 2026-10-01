@@ -1,18 +1,15 @@
 import React, { useState } from 'react';
 import { COURSES } from '../../data/mockData';
 import { useToast } from '../common/Toast';
+import Button from '../ui/Button';
+import Switch from '../ui/Switch';
 import {
   FilePlus,
-  Shield,
   ShieldAlert,
   Plus,
   Trash2,
   CheckCircle2,
-  Clock,
-  Layers,
-  HelpCircle,
-  Eye,
-  Sliders
+  Eye
 } from 'lucide-react';
 
 export default function CreateExamForm({ onExamCreated, onPreviewKiosk }) {
@@ -25,7 +22,7 @@ export default function CreateExamForm({ onExamCreated, onPreviewKiosk }) {
   const [scheduledDate, setScheduledDate] = useState('2026-09-03');
   const [scheduledTime, setScheduledTime] = useState('14:00');
 
-  // Core Requirement: Toggle for "Enable Anti-Cheat Kiosk Mode"
+  // Toggle for "Enable Anti-Cheat Kiosk Mode"
   const [antiCheatKioskEnabled, setAntiCheatKioskEnabled] = useState(true);
 
   // Dynamic question list
@@ -80,7 +77,7 @@ export default function CreateExamForm({ onExamCreated, onPreviewKiosk }) {
       correctAnswer: 'A'
     };
     setQuestions([...questions, newQ]);
-    addToast("Added new Multiple Choice Question", "info");
+    addToast("Added multiple choice question", "info");
   };
 
   const addDescriptiveQuestion = () => {
@@ -92,7 +89,7 @@ export default function CreateExamForm({ onExamCreated, onPreviewKiosk }) {
       minWords: 50
     };
     setQuestions([...questions, newQ]);
-    addToast("Added new Descriptive Question", "info");
+    addToast("Added descriptive question", "info");
   };
 
   const removeQuestion = (id) => {
@@ -149,21 +146,21 @@ export default function CreateExamForm({ onExamCreated, onPreviewKiosk }) {
     if (onExamCreated) {
       onExamCreated(examData);
     }
-    addToast(`Examination "${examTitle}" created successfully! Kiosk Mode: ${antiCheatKioskEnabled ? 'ENABLED' : 'DISABLED'}`, 'success');
+    addToast(`Saved examination: "${examTitle}"`, 'success');
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-6">
+    <div className="bg-surface rounded-card border border-line shadow-subtle p-5 sm:p-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-        <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-academic-50 text-academic-700 border border-academic-100">
-            <FilePlus className="w-5 h-5" />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
+        <div className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-control bg-tint border border-brand-sky/40 text-brand-primary flex items-center justify-center shrink-0">
+            <FilePlus className="w-4 h-4 stroke-[1.75]" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-slate-900">Create New Proctored Exam</h3>
-            <p className="text-xs text-slate-500">
-              Configure curriculum evaluations with integrated anti-cheat lockdown kiosk controls
+            <h3 className="text-base font-serif font-semibold text-ink">Create Proctored Examination</h3>
+            <p className="text-xs text-ink-muted">
+              Configure curriculum evaluations with integrated anti-cheat lockdown kiosk controls.
             </p>
           </div>
         </div>
@@ -182,10 +179,10 @@ export default function CreateExamForm({ onExamCreated, onPreviewKiosk }) {
             };
             if (onPreviewKiosk) onPreviewKiosk(previewData);
           }}
-          className="px-3.5 py-1.5 rounded-xl border border-academic-300 bg-academic-50 text-academic-700 text-xs font-bold hover:bg-academic-100 transition-colors flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
+          className="px-3.5 py-1.5 rounded-control border border-line bg-page text-ink text-xs font-medium hover:bg-surface transition-colors flex items-center gap-1.5 self-start sm:self-auto cursor-pointer min-h-[38px]"
         >
-          <Eye className="w-4 h-4" />
-          <span>Preview in Kiosk Mode</span>
+          <Eye className="w-3.5 h-3.5 text-brand-primary stroke-[1.75]" />
+          <span>Preview in kiosk mode</span>
         </button>
       </div>
 
@@ -193,11 +190,11 @@ export default function CreateExamForm({ onExamCreated, onPreviewKiosk }) {
         {/* Core Metadata Fields */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-700">Course / Subject</label>
+            <label className="text-xs font-medium text-ink">Course / Subject</label>
             <select
               value={courseCode}
               onChange={(e) => setCourseCode(e.target.value)}
-              className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-academic-500 font-medium text-slate-800"
+              className="w-full px-3 py-2.5 text-xs bg-page border border-line rounded-control focus:outline-none focus:border-brand-primary font-medium text-ink min-h-[44px]"
             >
               {COURSES.map((course) => (
                 <option key={course.id} value={course.id}>
@@ -208,43 +205,43 @@ export default function CreateExamForm({ onExamCreated, onPreviewKiosk }) {
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-700">Duration (Minutes)</label>
+            <label className="text-xs font-medium text-ink">Duration (Minutes)</label>
             <input
               type="number"
               min="10"
               max="180"
               value={durationMinutes}
               onChange={(e) => setDurationMinutes(e.target.value)}
-              className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-academic-500 font-medium text-slate-800"
+              className="w-full px-3 py-2.5 text-xs bg-page border border-line rounded-control focus:outline-none focus:border-brand-primary font-medium text-ink min-h-[44px]"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-700">Total Marks</label>
+            <label className="text-xs font-medium text-ink">Total Marks</label>
             <input
               type="number"
               min="10"
               max="100"
               value={totalMarks}
               onChange={(e) => setTotalMarks(e.target.value)}
-              className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-academic-500 font-medium text-slate-800"
+              className="w-full px-3 py-2.5 text-xs bg-page border border-line rounded-control focus:outline-none focus:border-brand-primary font-medium text-ink min-h-[44px]"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-700">Date & Time</label>
+            <label className="text-xs font-medium text-ink">Date & Time</label>
             <div className="flex gap-1.5">
               <input
                 type="date"
                 value={scheduledDate}
                 onChange={(e) => setScheduledDate(e.target.value)}
-                className="w-1/2 px-2 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-academic-500 text-slate-800"
+                className="w-1/2 px-2 py-2 text-xs bg-page border border-line rounded-control focus:outline-none focus:border-brand-primary text-ink min-h-[44px]"
               />
               <input
                 type="time"
                 value={scheduledTime}
                 onChange={(e) => setScheduledTime(e.target.value)}
-                className="w-1/2 px-2 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-academic-500 text-slate-800"
+                className="w-1/2 px-2 py-2 text-xs bg-page border border-line rounded-control focus:outline-none focus:border-brand-primary text-ink min-h-[44px]"
               />
             </div>
           </div>
@@ -252,85 +249,77 @@ export default function CreateExamForm({ onExamCreated, onPreviewKiosk }) {
 
         {/* Title Input */}
         <div className="space-y-1">
-          <label className="text-xs font-bold text-slate-700">Exam Assessment Title</label>
+          <label className="text-xs font-medium text-ink">Exam assessment title</label>
           <input
             type="text"
             value={examTitle}
             onChange={(e) => setExamTitle(e.target.value)}
             placeholder="e.g. CS602: Operating Systems Final Assessment"
-            className="w-full px-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-academic-500 font-medium text-slate-800"
+            className="w-full px-3 py-2.5 text-xs bg-page border border-line rounded-control focus:outline-none focus:border-brand-primary font-medium text-ink min-h-[44px]"
           />
         </div>
 
-        {/* Core Requirement 3.3: Toggle for "Enable Anti-Cheat Kiosk Mode" */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-academic-900 via-navy-900 to-slate-900 text-white border border-academic-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+        {/* Anti-Cheat Kiosk Mode Toggle */}
+        <div className="p-4 sm:p-5 rounded-card bg-surface border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-subtle">
           <div className="flex items-start gap-3">
-            <div className="p-2.5 rounded-xl bg-academic-500/20 text-academic-300 border border-academic-500/30 shrink-0">
-              <ShieldAlert className="w-6 h-6 text-emerald-400" />
+            <div className="p-2 rounded-control bg-tint text-brand-primary border border-brand-sky/40 shrink-0">
+              <ShieldAlert className="w-5 h-5 stroke-[1.75]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-extrabold text-white">
+                <span className="text-sm font-semibold text-ink">
                   Anti-Cheat Kiosk Mode
                 </span>
                 <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                  className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${
                     antiCheatKioskEnabled
-                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                      : 'bg-slate-700 text-slate-300 border-slate-600'
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      : 'bg-page text-ink-muted border-line'
                   }`}
                 >
-                  {antiCheatKioskEnabled ? 'ACTIVATED (ENFORCED)' : 'DISABLED'}
+                  {antiCheatKioskEnabled ? 'Enforced' : 'Disabled'}
                 </span>
               </div>
-              <p className="text-xs text-slate-300 mt-1 max-w-xl leading-relaxed">
-                When enabled, the examination opens in a distraction-free full-screen lockdown. Suppresses standard browser navigation, detects tab switches/minimization, issues violation warnings, and auto-submits upon 3 strikes.
+              <p className="text-xs text-ink-muted mt-1 max-w-xl leading-relaxed">
+                When enabled, the examination runs in a distraction-free full-screen lockdown. Suppresses standard browser navigation, detects tab switches/minimization, issues violation warnings, and auto-submits upon 3 strikes.
               </p>
             </div>
           </div>
 
           {/* Toggle Switch */}
-          <button
-            type="button"
-            onClick={() => setAntiCheatKioskEnabled(!antiCheatKioskEnabled)}
-            className={`relative inline-flex h-7 w-14 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-              antiCheatKioskEnabled ? 'bg-emerald-500' : 'bg-slate-700'
-            }`}
-          >
-            <span
-              className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                antiCheatKioskEnabled ? 'translate-x-7' : 'translate-x-0'
-              }`}
-            />
-          </button>
+          <Switch
+            checked={antiCheatKioskEnabled}
+            onChange={(val) => setAntiCheatKioskEnabled(val)}
+            aria-label="Toggle anti-cheat kiosk mode"
+          />
         </div>
 
         {/* Question Builder Section */}
         <div className="space-y-4 pt-2">
           <div className="flex items-center justify-between">
             <div>
-              <h4 className="text-sm font-bold text-slate-800">
+              <h4 className="text-sm font-serif font-semibold text-ink">
                 Examination Questions ({questions.length})
               </h4>
-              <p className="text-xs text-slate-500">Configure questions, options, and grading points</p>
+              <p className="text-xs text-ink-muted">Configure questions, options, and grading points</p>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={addMcqQuestion}
-                className="px-3 py-1.5 rounded-lg bg-academic-50 hover:bg-academic-100 border border-academic-200 text-academic-700 text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 rounded-control bg-page hover:bg-tint text-ink text-xs font-medium border border-line flex items-center gap-1.5 cursor-pointer min-h-[36px]"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-3.5 h-3.5 stroke-[1.75]" />
                 <span>Add MCQ</span>
               </button>
               <button
                 type="button"
                 onClick={addDescriptiveQuestion}
-                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 rounded-control bg-page hover:bg-tint text-ink text-xs font-medium border border-line flex items-center gap-1.5 cursor-pointer min-h-[36px]"
               >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add Descriptive</span>
+                <Plus className="w-3.5 h-3.5 stroke-[1.75]" />
+                <span>Add descriptive</span>
               </button>
             </div>
           </div>
@@ -340,17 +329,17 @@ export default function CreateExamForm({ onExamCreated, onPreviewKiosk }) {
             {questions.map((q, qIndex) => (
               <div
                 key={q.id}
-                className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3"
+                className="p-4 rounded-card border border-line bg-page space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-academic-600 text-white font-bold text-xs flex items-center justify-center">
+                    <span className="w-6 h-6 rounded-control bg-brand-primary text-white font-bold text-xs flex items-center justify-center font-mono">
                       {qIndex + 1}
                     </span>
-                    <span className="text-xs font-bold text-slate-700 uppercase">
-                      {q.type === 'mcq' ? 'Multiple Choice (MCQ)' : 'Descriptive Response'}
+                    <span className="text-xs font-semibold text-ink">
+                      {q.type === 'mcq' ? 'Multiple choice (MCQ)' : 'Descriptive response'}
                     </span>
-                    <span className="text-[11px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">
+                    <span className="text-[11px] font-medium text-ink-muted bg-surface px-2 py-0.5 rounded-badge border border-line">
                       {q.marks} Marks
                     </span>
                   </div>
@@ -358,10 +347,10 @@ export default function CreateExamForm({ onExamCreated, onPreviewKiosk }) {
                   <button
                     type="button"
                     onClick={() => removeQuestion(q.id)}
-                    className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors"
-                    title="Delete Question"
+                    className="p-1.5 text-ink-faint hover:text-live-text rounded-control hover:bg-rose-50 transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
+                    title="Delete question"
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-4 h-4 stroke-[1.75]" />
                   </button>
                 </div>
 
@@ -371,36 +360,36 @@ export default function CreateExamForm({ onExamCreated, onPreviewKiosk }) {
                   value={q.question}
                   onChange={(e) => updateQuestionText(q.id, e.target.value)}
                   placeholder="Enter the technical question text here..."
-                  className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-academic-500 font-medium text-slate-800"
+                  className="w-full px-3 py-2 text-xs bg-surface border border-line rounded-control focus:outline-none focus:border-brand-primary font-medium text-ink min-h-[44px]"
                 />
 
                 {/* MCQ Options */}
                 {q.type === 'mcq' && (
                   <div className="space-y-2 pt-1">
-                    <span className="text-[11px] font-bold text-slate-500">
-                      Options & Correct Key:
+                    <span className="text-[11px] font-medium text-ink-muted">
+                      Options & correct key:
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {q.options.map((opt) => (
                         <div
                           key={opt.id}
-                          className="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200"
+                          className="flex items-center gap-2 bg-surface p-2 rounded-control border border-line min-h-[40px]"
                         >
                           <input
                             type="radio"
                             name={`correct-${q.id}`}
                             checked={q.correctAnswer === opt.id}
                             onChange={() => updateCorrectAnswer(q.id, opt.id)}
-                            className="text-academic-600 focus:ring-academic-500"
+                            className="text-brand-primary focus:ring-brand-primary"
                             title="Mark as correct answer"
                           />
-                          <span className="text-xs font-bold text-slate-600">{opt.id}.</span>
+                          <span className="text-xs font-semibold text-ink">{opt.id}.</span>
                           <input
                             type="text"
                             value={opt.text}
                             onChange={(e) => updateOptionText(q.id, opt.id, e.target.value)}
                             placeholder={`Option ${opt.id} text...`}
-                            className="flex-1 text-xs border-none focus:outline-none text-slate-800 bg-transparent"
+                            className="flex-1 text-xs border-none focus:outline-none text-ink bg-transparent"
                           />
                         </div>
                       ))}
@@ -412,15 +401,16 @@ export default function CreateExamForm({ onExamCreated, onPreviewKiosk }) {
           </div>
         </div>
 
-        {/* Submit Actions */}
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
-          <button
+        {/* Submit */}
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-line">
+          <Button
             type="submit"
-            className="px-6 py-2.5 rounded-xl bg-academic-600 hover:bg-academic-700 text-white text-xs font-bold shadow-md shadow-academic-600/20 transition-all cursor-pointer flex items-center gap-2"
+            variant="primary"
+            size="md"
+            icon={CheckCircle2}
           >
-            <CheckCircle2 className="w-4 h-4" />
-            <span>Save & Schedule Examination</span>
-          </button>
+            Save & schedule examination
+          </Button>
         </div>
       </form>
     </div>

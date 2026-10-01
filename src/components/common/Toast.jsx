@@ -1,12 +1,38 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
-import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { AlertCircle, Info, X } from 'lucide-react';
 
 const ToastContext = createContext(null);
 
+function SelfDrawingCheckmark({ className = '' }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <svg
+      className={`w-5 h-5 text-emerald-600 shrink-0 ${className}`}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="12" r="10" className="opacity-20" />
+      <motion.path
+        d="M8 12.5l2.5 2.5L16 9.5"
+        initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+      />
+    </svg>
+  );
+}
+
 export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
+  const shouldReduceMotion = useReducedMotion();
 
-  const addToast = useCallback((message, type = 'info', duration = 4000) => {
+  const addToast = useCallback((message, type = 'info', duration = 3500) => {
     const id = Date.now() + Math.random();
     setToasts((prev) => [...prev, { id, message, type }]);
 
@@ -24,37 +50,68 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ addToast }}>
       {children}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md w-full px-4 pointer-events-none">
-        {toasts.map((toast) => (
-          <div
-            key={toast.id}
-            className={`pointer-events-auto flex items-start gap-3 p-4 rounded-xl shadow-lg border backdrop-blur-md transition-all duration-300 animate-fade-in ${
-              toast.type === 'success'
-                ? 'bg-emerald-50/95 border-emerald-200 text-emerald-900'
-                : toast.type === 'error'
-                ? 'bg-rose-50/95 border-rose-200 text-rose-900'
-                : toast.type === 'warning'
-                ? 'bg-amber-50/95 border-amber-200 text-amber-900'
-                : 'bg-white/95 border-slate-200 text-slate-800'
-            }`}
-          >
-            {toast.type === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-600 mt-0.5 shrink-0" />}
-            {toast.type === 'error' && <AlertCircle className="w-5 h-5 text-rose-600 mt-0.5 shrink-0" />}
-            {toast.type === 'warning' && <AlertCircle className="w-5 h-5 text-amber-600 mt-0.5 shrink-0" />}
-            {toast.type === 'info' && <Info className="w-5 h-5 text-academic-600 mt-0.5 shrink-0" />}
-            
-            <div className="flex-1 text-sm font-medium leading-relaxed">
-              {toast.message}
-            </div>
-
-            <button
-              onClick={() => removeToast(toast.id)}
-              className="text-slate-400 hover:text-slate-600 transition-colors p-0.5 rounded-lg hover:bg-black/5"
+      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full px-4 pointer-events-none pb-safe">
+        <AnimatePresence>
+          {toasts.map((toast) => (
+            <motion.div
+              key={toast.id}
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 12, scale: 0.96 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 8, scale: 0.96 }
+              }
+              transition={{
+                duration: 0.22,
+                ease: [0.2, 0.8, 0.2, 1],
+              }}
+              className={`pointer-events-auto flex items-center gap-3 p-3.5 bg-surface rounded-control shadow-card-hover border transition-all text-xs font-medium leading-relaxed ${
+                toast.type === 'success'
+                  ? 'border-emerald-200 text-ink'
+                  : toast.type === 'error'
+                  ? 'border-rose-200 text-ink'
+                  : toast.type === 'warning'
+                  ? 'border-amber-200 text-ink'
+                  : 'border-line text-ink'
+              }`}
             >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        ))}
+              {toast.type === 'success' && <SelfDrawingCheckmark />}
+              {toast.type === 'error' && (
+                <div className="w-5 h-5 rounded-full bg-rose-50 text-live-text flex items-center justify-center shrink-0">
+                  <AlertCircle className="w-4 h-4 stroke-[2]" />
+                </div>
+              )}
+              {toast.type === 'warning' && (
+                <div className="w-5 h-5 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                  <AlertCircle className="w-4 h-4 stroke-[2]" />
+                </div>
+              )}
+              {toast.type === 'info' && (
+                <div className="w-5 h-5 rounded-full bg-tint text-brand-primary flex items-center justify-center shrink-0">
+                  <Info className="w-4 h-4 stroke-[2]" />
+                </div>
+              )}
+
+              <div className="flex-1 text-ink font-semibold">
+                {toast.message}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => removeToast(toast.id)}
+                className="text-ink-faint hover:text-ink transition-colors p-1 rounded-control hover:bg-page cursor-pointer"
+                aria-label="Dismiss toast"
+              >
+                <X className="w-3.5 h-3.5 stroke-[1.75]" />
+              </button>
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </div>
     </ToastContext.Provider>
   );

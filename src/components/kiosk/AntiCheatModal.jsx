@@ -1,98 +1,125 @@
 import React from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { AlertTriangle, ShieldAlert, AlertOctagon, ArrowRight } from 'lucide-react';
+import Button from '../ui/Button';
 
 export default function AntiCheatModal({ isOpen, strikeCount, maxStrikes = 3, reason, onDismiss }) {
-  if (!isOpen) return null;
-
   const isFinalStrike = strikeCount >= maxStrikes;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4">
-      {/* Heavy dark red/slate backdrop to demand complete attention */}
-      <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md transition-opacity" />
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4">
+          {/* White and Blue Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 bg-brand-deep/50 backdrop-blur-xs"
+          />
 
-      <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border-2 border-rose-500 overflow-hidden z-10 animate-fade-in">
-        {/* Urgent Warning Header Banner */}
-        <div className="bg-gradient-to-r from-rose-600 via-rose-700 to-red-800 p-6 text-white text-center">
-          <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md mx-auto flex items-center justify-center mb-3 ring-4 ring-white/20">
-            {isFinalStrike ? (
-              <AlertOctagon className="w-8 h-8 text-white animate-bounce" />
-            ) : (
-              <AlertTriangle className="w-8 h-8 text-amber-200 animate-pulse" />
-            )}
-          </div>
-          <h3 className="text-xl font-black tracking-tight text-white uppercase">
-            {isFinalStrike ? "Examination Locked - Violation Threshold Reached" : "Academic Integrity Warning"}
-          </h3>
-          <p className="text-xs text-rose-100 mt-1 font-medium">
-            SSM Anti-Cheat Examination Kiosk Guard
-          </p>
-        </div>
-
-        {/* Modal Content */}
-        <div className="p-6 space-y-5">
-          {/* Strike Counter Box */}
-          <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-center space-y-2">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">
-              Integrity Warning Status
-            </span>
-            <div className="flex items-center justify-center gap-3">
-              <span className="text-2xl sm:text-3xl font-black text-rose-600">
-                Strikes: {strikeCount} / {maxStrikes}
-              </span>
-            </div>
-            <div className="flex items-center justify-center gap-2 pt-1">
-              {[...Array(maxStrikes)].map((_, i) => (
-                <div
-                  key={i}
-                  className={`w-3.5 h-3.5 rounded-full border-2 transition-all ${
-                    i < strikeCount
-                      ? 'bg-rose-600 border-rose-700 ring-2 ring-rose-300'
-                      : 'bg-slate-200 border-slate-300'
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Reason Alert Message (Requirement 4.5) */}
-          <div className="space-y-2 text-xs text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <p className="font-bold text-rose-700 flex items-center gap-1.5 text-sm">
-              <ShieldAlert className="w-4 h-4 shrink-0" />
-              <span>Warning: {reason || "Tab switching detected. 1 Strike recorded."}</span>
-            </p>
-            <p className="text-slate-600">
-              Switching browser tabs, leaving the examination window, minimizing the kiosk, or pressing shortcut keys (e.g. Escape, Alt+Tab) violates SSM Polytechnic examination protocols.
-            </p>
-            {!isFinalStrike && (
-              <p className="font-semibold text-slate-800 pt-1">
-                Notice: If you accumulate <span className="text-rose-600 underline">3 strikes</span>, your examination session will be automatically terminated and submitted with an academic misconduct report.
+          {/* Modal Container */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="relative w-full max-w-lg bg-surface rounded-card shadow-modal border border-line overflow-hidden z-10"
+          >
+            {/* Warning Header */}
+            <div className={`p-6 text-center border-b border-line ${
+              isFinalStrike ? 'bg-rose-50/80' : 'bg-amber-50/70'
+            }`}>
+              <div className={`w-14 h-14 rounded-control mx-auto flex items-center justify-center mb-3 ring-4 ${
+                isFinalStrike
+                  ? 'bg-rose-100 text-live-text ring-rose-200/60'
+                  : 'bg-amber-100 text-amber-800 ring-amber-200/50'
+              }`}>
+                {isFinalStrike ? (
+                  <AlertOctagon className="w-7 h-7 stroke-[2]" />
+                ) : (
+                  <AlertTriangle className="w-7 h-7 stroke-[2]" />
+                )}
+              </div>
+              <h3 className="text-xl font-serif font-semibold tracking-tight text-ink">
+                {isFinalStrike ? "Examination Locked" : "Academic Integrity Notice"}
+              </h3>
+              <p className="text-xs text-ink-muted mt-1 font-medium">
+                SSM Anti-Cheat Examination Kiosk Guard
               </p>
-            )}
-          </div>
+            </div>
 
-          {/* Action */}
-          <div className="pt-2">
-            {isFinalStrike ? (
-              <button
-                onClick={onDismiss}
-                className="w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Proceed to Final Submission</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            ) : (
-              <button
-                onClick={onDismiss}
-                className="w-full py-3.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-lg shadow-rose-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>I Acknowledge & Resume Examination</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            )}
-          </div>
+            {/* Modal Content */}
+            <div className="p-6 space-y-5">
+              {/* Strike Counter Box */}
+              <div className="p-4 rounded-control bg-page border border-line text-center space-y-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+                  Integrity Strike Record
+                </span>
+                <div className="flex items-center justify-center gap-3">
+                  <span className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${
+                    isFinalStrike ? 'text-live-text' : 'text-ink'
+                  }`}>
+                    {strikeCount} <span className="text-sm font-semibold text-ink-faint">/ {maxStrikes}</span>
+                  </span>
+                </div>
+                <div className="flex items-center justify-center gap-2 pt-1">
+                  {[...Array(maxStrikes)].map((_, i) => (
+                    <div
+                      key={i}
+                      className={`w-3.5 h-3.5 rounded-full border transition-all ${
+                        i < strikeCount
+                          ? 'bg-live border-rose-700 ring-2 ring-rose-200'
+                          : 'bg-white border-line'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Reason Alert Message */}
+              <div className="space-y-2 text-xs text-ink-muted leading-relaxed bg-page p-4 rounded-control border border-line">
+                <p className="font-bold text-ink flex items-center gap-1.5 text-sm">
+                  <ShieldAlert className="w-4 h-4 text-live-text shrink-0 stroke-[2]" />
+                  <span>Violation: {reason || "Window focus lost / shortcut key intercepted."}</span>
+                </p>
+                <p className="text-ink-muted">
+                  Switching browser tabs, leaving the examination window, minimizing the kiosk, or attempting shortcut combinations (e.g. Escape, Alt+Tab) violates SSM Polytechnic examination protocols.
+                </p>
+                {!isFinalStrike && (
+                  <p className="font-medium text-ink pt-1">
+                    Notice: Accumulating <span className="text-live-text font-bold underline">3 strikes</span> automatically terminates and submits your examination with an academic misconduct incident report.
+                  </p>
+                )}
+              </div>
+
+              {/* Action */}
+              <div className="pt-2">
+                {isFinalStrike ? (
+                  <Button
+                    variant="primary"
+                    onClick={onDismiss}
+                    className="w-full !bg-brand-deep hover:!bg-slate-900 text-white min-h-[46px]"
+                  >
+                    <span>Proceed to Final Submission</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                ) : (
+                  <Button
+                    variant="primary"
+                    onClick={onDismiss}
+                    className="w-full min-h-[46px]"
+                  >
+                    <span>I Acknowledge & Resume Examination</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                )}
+              </div>
+            </div>
+          </motion.div>
         </div>
-      </div>
-    </div>
+      )}
+    </AnimatePresence>
   );
 }

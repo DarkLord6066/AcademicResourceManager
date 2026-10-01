@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ACTIVE_LIVE_CLASS } from '../../data/mockData';
 import { useToast } from '../common/Toast';
 import Modal from '../common/Modal';
+import Button from '../ui/Button';
 import {
   Video,
   Radio,
@@ -13,7 +14,6 @@ import {
   VideoOff,
   MessageSquare,
   Send,
-  Sparkles,
   CheckCircle2
 } from 'lucide-react';
 
@@ -49,54 +49,52 @@ export default function JoinLiveClassBanner() {
 
   return (
     <>
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-academic-900 via-academic-800 to-navy-900 text-white shadow-xl border border-academic-700/50 p-5 sm:p-6 transition-all hover:shadow-2xl">
-        {/* Ambient glow */}
-        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-48 h-48 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 -mb-10 w-48 h-48 bg-red-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div className="relative overflow-hidden rounded-card bg-white border border-porcelain-border shadow-porcelain p-5 sm:p-6 transition-all">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           {/* Left: Info */}
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-red-500 text-white shadow-md shadow-red-500/30">
-                <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-                LIVE CLASS NOW
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+                Live Session Active
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/10 text-academic-200 border border-white/10">
+              <span className="px-2 py-0.5 rounded-chip text-xs font-semibold bg-porcelain-track text-porcelain-muted">
                 {ACTIVE_LIVE_CLASS.subjectCode} • {ACTIVE_LIVE_CLASS.subjectName}
               </span>
-              <span className="inline-flex items-center gap-1 text-xs text-academic-200 font-medium">
-                <Users className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center gap-1 text-xs text-porcelain-faint font-medium">
+                <Users className="w-3.5 h-3.5 stroke-[1.75]" />
                 <span>{ACTIVE_LIVE_CLASS.attendeesCount} students attending</span>
               </span>
             </div>
 
-            <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white">
+            <h3 className="text-base sm:text-lg font-bold text-porcelain-ink">
               {ACTIVE_LIVE_CLASS.topic}
             </h3>
 
-            <div className="flex items-center gap-2 text-xs text-slate-300">
-              <span className="flex items-center gap-1 text-white font-semibold">
+            <div className="flex items-center gap-2 text-xs text-porcelain-muted">
+              <span className="flex items-center gap-1 font-semibold text-porcelain-ink">
                 {ACTIVE_LIVE_CLASS.instructor}
-                <ShieldCheck className="w-3.5 h-3.5 text-academic-400" />
+                <ShieldCheck className="w-3.5 h-3.5 text-porcelain-accent stroke-[1.75]" />
               </span>
               <span>•</span>
-              <span className="text-academic-200">{ACTIVE_LIVE_CLASS.instructorRole}</span>
+              <span>{ACTIVE_LIVE_CLASS.instructorRole}</span>
               <span>•</span>
-              <span className="text-slate-400">Started {ACTIVE_LIVE_CLASS.startedAt}</span>
+              <span className="text-porcelain-faint">Started {ACTIVE_LIVE_CLASS.startedAt}</span>
             </div>
           </div>
 
           {/* Right: Join Button */}
-          <div className="flex items-center gap-3 shrink-0">
-            <button
+          <div className="shrink-0">
+            <Button
+              variant="primary"
+              size="md"
               onClick={handleJoin}
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-academic-950 font-bold text-sm shadow-lg shadow-black/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+              icon={Video}
+              className="w-full sm:w-auto"
             >
-              <Video className="w-4 h-4 text-red-600" />
               <span>Join Live Class</span>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
-            </button>
+              <ExternalLink className="w-3.5 h-3.5 ml-1 opacity-70 stroke-[1.75]" />
+            </Button>
           </div>
         </div>
       </div>
@@ -110,94 +108,97 @@ export default function JoinLiveClassBanner() {
       >
         <div className="space-y-4">
           {/* Simulated Video Player Screen */}
-          <div className="relative aspect-video rounded-xl bg-slate-950 flex flex-col justify-between p-4 overflow-hidden border border-slate-800 shadow-inner">
+          <div className="relative aspect-video rounded-card bg-slate-950 flex flex-col justify-between p-4 overflow-hidden border border-slate-800 shadow-porcelain-lg">
             {/* Top Bar inside stream */}
             <div className="flex items-center justify-between z-10">
-              <div className="flex items-center gap-2 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 text-xs text-white">
-                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+              <div className="flex items-center gap-2 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-control border border-white/10 text-xs text-white">
+                <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
                 <span className="font-semibold">{ACTIVE_LIVE_CLASS.subjectCode} Live Lecture</span>
-                <span className="text-slate-400">| 1080p HD</span>
+                <span className="text-slate-400">| 1080p WebRTC</span>
               </div>
-              <div className="flex items-center gap-2 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 text-xs text-slate-200">
-                <Users className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="flex items-center gap-2 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-control border border-white/10 text-xs text-slate-200">
+                <Users className="w-3.5 h-3.5 text-emerald-400 stroke-[1.75]" />
                 <span>{ACTIVE_LIVE_CLASS.attendeesCount + 1} Connected</span>
               </div>
             </div>
 
-            {/* Central Simulated Lecture Content (Blackboard / Slides) */}
+            {/* Central Stream Screen */}
             <div className="my-auto text-center space-y-3 z-10">
-              <div className="inline-flex p-3 rounded-2xl bg-academic-900/60 border border-academic-500/30 text-academic-300">
-                <Radio className="w-8 h-8 animate-pulse text-academic-400" />
+              <div className="inline-flex p-3 rounded-card bg-white/10 border border-white/20 text-white">
+                <Radio className="w-8 h-8 animate-pulse stroke-[1.75]" />
               </div>
               <div>
                 <p className="text-base font-bold text-white tracking-wide">
                   Dr. K. Senthil Nathan's Screen Share
                 </p>
-                <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+                <p className="text-xs text-slate-300 mt-1 max-w-md mx-auto">
                   Slide 14: Virtual Memory Management — Page Tables, TLB Hit/Miss Ratio & Inverted Page Tables
                 </p>
               </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs">
-                <CheckCircle2 className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs">
+                <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" />
                 <span>Attendance Registered: 23CS4021 (Arun Kumar)</span>
               </div>
             </div>
 
-            {/* Controls bottom bar */}
-            <div className="flex items-center justify-center gap-3 z-10 bg-black/60 backdrop-blur-md py-2 px-4 rounded-xl max-w-md mx-auto border border-white/10">
+            {/* Bottom Controls */}
+            <div className="flex items-center justify-center gap-3 z-10 bg-black/70 backdrop-blur-md py-2 px-4 rounded-card max-w-md mx-auto border border-white/10">
               <button
+                type="button"
                 onClick={() => setIsMicMuted(!isMicMuted)}
-                className={`p-2.5 rounded-lg transition-colors ${
-                  isMicMuted ? 'bg-rose-600 text-white' : 'bg-slate-700 text-white hover:bg-slate-600'
+                className={`p-2.5 rounded-control transition-colors cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center ${
+                  isMicMuted ? 'bg-rose-600 text-white' : 'bg-slate-800 text-white hover:bg-slate-700'
                 }`}
                 title={isMicMuted ? "Unmute Mic" : "Mute Mic"}
               >
-                {isMicMuted ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                {isMicMuted ? <MicOff className="w-4 h-4 stroke-[1.75]" /> : <Mic className="w-4 h-4 stroke-[1.75]" />}
               </button>
               <button
+                type="button"
                 onClick={() => setIsVideoOff(!isVideoOff)}
-                className={`p-2.5 rounded-lg transition-colors ${
-                  isVideoOff ? 'bg-rose-600 text-white' : 'bg-slate-700 text-white hover:bg-slate-600'
+                className={`p-2.5 rounded-control transition-colors cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center ${
+                  isVideoOff ? 'bg-rose-600 text-white' : 'bg-slate-800 text-white hover:bg-slate-700'
                 }`}
                 title={isVideoOff ? "Turn On Camera" : "Turn Off Camera"}
               >
-                {isVideoOff ? <VideoOff className="w-4 h-4" /> : <Video className="w-4 h-4" />}
+                {isVideoOff ? <VideoOff className="w-4 h-4 stroke-[1.75]" /> : <Video className="w-4 h-4 stroke-[1.75]" />}
               </button>
-              <span className="text-xs text-slate-400 px-2">Microphone muted by faculty</span>
+              <span className="text-xs text-slate-300 px-2">Mic muted</span>
               <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors"
+                className="px-4 py-2 rounded-control bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors cursor-pointer min-h-[40px]"
               >
                 Leave
               </button>
             </div>
           </div>
 
-          {/* Live Lecture Chat Feed */}
-          <div className="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-700 border-b border-slate-200 pb-2">
+          {/* Live Lecture Q&A Feed */}
+          <div className="border border-porcelain-border rounded-control p-4 bg-porcelain-bg-from space-y-3">
+            <div className="flex items-center justify-between text-xs font-bold text-porcelain-ink border-b border-porcelain-divider pb-2">
               <span className="flex items-center gap-1.5">
-                <MessageSquare className="w-4 h-4 text-academic-600" />
+                <MessageSquare className="w-4 h-4 text-porcelain-accent stroke-[1.75]" />
                 Classroom Q&A Chat
               </span>
-              <span className="text-[11px] font-normal text-slate-500">Moderated by Faculty</span>
+              <span className="text-[11px] font-normal text-porcelain-muted">Moderated by Faculty</span>
             </div>
 
-            <div className="max-h-36 overflow-y-auto space-y-2 pr-2">
+            <div className="max-h-36 overflow-y-auto space-y-2 pr-1">
               {chatMessages.map((msg, i) => (
                 <div key={i} className="text-xs space-y-0.5">
                   <div className="flex items-center gap-1.5">
-                    <span className={`font-semibold ${msg.isFaculty ? 'text-academic-700' : 'text-slate-800'}`}>
+                    <span className={`font-semibold ${msg.isFaculty ? 'text-porcelain-accent' : 'text-porcelain-ink'}`}>
                       {msg.sender}
                     </span>
                     {msg.isFaculty && (
-                      <span className="bg-academic-100 text-academic-800 px-1.5 py-0.2 rounded text-[10px] font-bold">
+                      <span className="bg-porcelain-track text-porcelain-ink px-1.5 py-0.2 rounded-chip text-[10px] font-bold">
                         Faculty
                       </span>
                     )}
-                    <span className="text-[10px] text-slate-400">{msg.time}</span>
+                    <span className="text-[10px] text-porcelain-faint">{msg.time}</span>
                   </div>
-                  <p className="text-slate-600 bg-white p-2 rounded-lg border border-slate-200/70">
+                  <p className="text-porcelain-muted bg-white p-2 rounded-control border border-porcelain-border">
                     {msg.text}
                   </p>
                 </div>
@@ -210,14 +211,14 @@ export default function JoinLiveClassBanner() {
                 type="text"
                 value={inputMsg}
                 onChange={(e) => setInputMsg(e.target.value)}
-                placeholder="Type a question for the instructor..."
-                className="flex-1 px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-academic-500"
+                placeholder="Ask a technical question..."
+                className="flex-1 px-3 py-2 text-xs bg-white border border-porcelain-border rounded-control focus:outline-none focus:border-porcelain-accent min-h-[40px]"
               />
               <button
                 type="submit"
-                className="px-3 py-2 bg-academic-600 hover:bg-academic-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1"
+                className="px-3.5 py-2 bg-brand-gradient text-white rounded-control text-xs font-semibold flex items-center gap-1 cursor-pointer min-h-[40px]"
               >
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-3.5 h-3.5 stroke-[1.75]" />
               </button>
             </form>
           </div>
